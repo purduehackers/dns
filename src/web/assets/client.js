@@ -48,24 +48,6 @@ function render() {
     );
   }, 0);
 
-  root.append(
-    h("h1", null, "Purdue Hackers Sitemap"),
-    h(
-      "p",
-      { class: "description" },
-      "All subdomains on *.purduehackers.com, generated from our DNS configuration as code! ",
-      h(
-        "a",
-        {
-          href: "https://github.com/purduehackers/dns",
-          target: "_blank",
-          rel: "noopener noreferrer",
-        },
-        "View on GitHub",
-      ),
-    ),
-  );
-
   if (total > 0 && count === total) {
     root.append(
       h(
@@ -121,6 +103,14 @@ function render() {
   }
   root.append(container);
 }
+
+document.querySelectorAll("nav a").forEach(function (link) {
+  link.addEventListener("click", function () {
+    visited.add(link.hostname);
+    saveVisited(visited);
+    if (zones) render();
+  });
+});
 
 void fetch("/api/zones")
   .then(function (r) {
