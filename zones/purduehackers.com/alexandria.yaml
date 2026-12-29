@@ -1,0 +1,4 @@
+records:
+  - type: CNAME
+    value: a272b29edda36f40.vercel-dns-016.com
+    ttl: 1

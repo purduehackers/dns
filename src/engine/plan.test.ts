@@ -122,7 +122,7 @@ describe("buildAllPlans", () => {
       mkdirSync("fixtures/empty-dir", { recursive: true });
     } catch {}
     try {
-      expect(buildAllPlans(config)).rejects.toThrow("No zones found");
+      await expect(buildAllPlans(config)).rejects.toThrow("No zones found");
     } finally {
       try {
         rmdirSync("fixtures/empty-dir");
