@@ -78,3 +78,6 @@ records:
   - type: TXT
     value: '"vc-domain-verify=id-auth-example.purduehackers.com,60c4889821f2e6762ddb"'
     ttl: 1
+  - type: TXT
+    value: '"vc-domain-verify=alexandria.purduehackers.com,3b6e7c613b6ba548aa9e"'
+    ttl: 1
